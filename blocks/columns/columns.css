@@ -21,6 +21,10 @@
   align-items: center;
 }
 
+.columns.table-text-alignment-top :is(h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+
 .columns img {
   width: 100%;
 }
@@ -53,6 +57,10 @@
 .columns.columns-enhanced.b-alt-row > div > div {
   box-sizing: border-box;
   width: 100%;
+}
+
+.columns.block.table-text-alignment-top > div > div:has(:where(h2, h3, h4, h5, h6)) {
+  padding-top: 4px;
 }
 
 .columns.block.columns-enhanced > div > div {
@@ -105,10 +113,13 @@
 
   .columns.block.b-alt-row > div > div,
   .columns.block.b-alt-row > div > div > div[data-aue-type^='richtext'] {
-    display: flex;
-    flex: 1;
+    display: block;
     margin-bottom: 0;
     border: none;
+  }
+
+  .columns.block.b-alt-row > div > div {
+    flex: 1;
   }
 
   .columns.block.b-alt-row > div:first-child {
@@ -139,6 +150,10 @@
   }
 }
 
+.columns.block.table-text-alignment-top > div > div div[data-aue-type^='richtext']:has(:where(h2, h3, h4, h5, h6)) {
+  padding-top: 0;
+}
+
 .columns.block.columns-enhanced > div > div [data-aue-type^='richtext'],
 .columns.block.columns-enhanced.b-alt-row > div > div > div[data-aue-type^='richtext'] {
   min-width: 0;
@@ -162,6 +177,10 @@
   > div
   [data-aue-type^='richtext'] {
   padding: 0;
+}
+
+.columns.block.columns-enhanced.table-text-alignment-top > div > div:has(:where(h2, h3, h4, h5, h6)) {
+  padding-top: 4px;
 }
 
 .columns.columns-style-row-bg-ffeceb {
