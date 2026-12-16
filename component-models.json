@@ -1528,13 +1528,20 @@
         "valueType": "string",
         "name": "classes",
         "label": "Style Type",
-        "description": "Choose one option per group. Select a background color to highlight the first row or column. For accessibility, white text applies only on Adobe red. Row colors take precedence unless Column is selected.",
+        "description": "Choose one option per group. Compact title spacing sets cell top padding to 4px and removes H2–H6 top margins and nested Text top padding. Select a background color to highlight the first row or column. For accessibility, white text applies only on Adobe red. Row colors take precedence unless Column is selected.",
         "options": [
           {
             "name": "Style Options",
             "children": [
               { "name": "Border w/ alternating rows", "value": "b-alt-row" },
               { "name": "Align to middle", "value": "align-middle" }
+            ]
+          },
+          {
+            "name": "Title Spacing",
+            "children": [
+              { "name": "Default", "value": "table-text-alignment-default" },
+              { "name": "Align text to top", "value": "table-text-alignment-top" }
             ]
           },
           {
@@ -9748,19 +9755,15 @@
         "name": "heading",
         "value": "",
         "label": "Heading",
-        "description": "Sets the headline for Upcoming events."
+        "description": "Optional heading above search, for example Browse all courses."
       },
       {
         "component": "select",
         "valueType": "string",
         "name": "headingType",
-        "value": "h3",
+        "value": "h2",
         "label": "Heading Type",
         "options": [
-          {
-            "name": "H1",
-            "value": "h1"
-          },
           {
             "name": "H2",
             "value": "h2"
@@ -9782,14 +9785,6 @@
             "value": "h6"
           }
         ]
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "filterLabel",
-        "value": "",
-        "label": "Filter Label",
-        "description": "Sets the text for Products filter label in dropdown."
       }
     ]
   },
@@ -10572,23 +10567,27 @@
     "id": "featured-advocates",
     "fields": [
       {
-        "component": "aem-content",
-        "valueType": "string[]",
-        "value": [],
-        "name": "advocates",
-        "multi": true,
-        "label": "Advocates",
-        "description": "Optional. Multi-select advocate profile pages to feature. Leave empty to auto-include all eligible champions. Picker is English-only: champion pages and champion-index currently exist under /en/champions only (same pattern as other EXLM content pickers).",
-        "validation": {
-          "rootPath": "/content/exlm/global/en/champions"
-        }
-      },
-      {
         "component": "boolean",
         "valueType": "boolean",
         "name": "glassyEffect",
         "label": "Apply glassy effect?",
         "description": "Applies the glassy effect to this component's tiles."
+      }
+    ]
+  },
+  {
+    "id": "featured-advocate-item",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "value": "",
+        "name": "advocate",
+        "label": "Advocate",
+        "description": "Optional. Add items to curate advocates; leave all items empty for auto-selection. Picker is English-only: champion pages exist under /en/champions only.",
+        "validation": {
+          "rootPath": "/content/exlm/global/en/champions"
+        }
       }
     ]
   },
